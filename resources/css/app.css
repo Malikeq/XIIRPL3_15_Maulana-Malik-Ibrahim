@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-950 text-gray-100;
+        background-attachment: fixed;
+    }
+}
+
+@layer components {
+    .hero-gradient {
+        background: linear-gradient(135deg, #0f766e 0%, #16a34a 40%, #0b4f46 100%);
+    }
+
+    .hero-section {
+        position: relative;
+        overflow: hidden;
+        border-radius: 2rem;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        inset: -20%;
+        background:
+            radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.25), transparent 55%),
+            radial-gradient(circle at 80% 10%, rgba(59, 130, 246, 0.2), transparent 60%),
+            radial-gradient(circle at 50% 90%, rgba(34, 197, 94, 0.2), transparent 65%);
+    }
+
+    .hero-section::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(160deg, rgba(5, 46, 22, 0.4), rgba(15, 118, 110, 0.15));
+        opacity: 0.6;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 10;
+    }
+
+    .glass-card {
+        @apply bg-white/10 border border-white/15 backdrop-blur-2xl shadow-2xl;
+    }
+
+    .match-card {
+        @apply glass-card;
+        transition: all 0.35s ease;
+    }
+
+    .match-card:hover {
+        transform: translateY(-8px) scale(1.01);
+        box-shadow: 0 25px 45px -15px rgba(16, 185, 129, 0.45);
+    }
+
+    .ticket-pattern {
+        background-image:
+            linear-gradient(135deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%),
+            linear-gradient(225deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%),
+            linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%),
+            linear-gradient(315deg, rgba(255, 255, 255, 0.05) 25%, rgba(0, 0, 0, 0.1) 25%);
+        background-size: 60px 60px;
+        background-position: 0 0, 0 30px, 30px -30px, -30px 0px;
+    }
+
+    .section-shell {
+        position: relative;
+        border-radius: 2rem;
+        overflow: hidden;
+    }
+
+    .section-shell::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(12, 83, 41, 0.55), rgba(17, 94, 89, 0.25));
+        opacity: 0.45;
+    }
+
+    .section-shell::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+            radial-gradient(circle at 15% 25%, rgba(34, 197, 94, 0.28), transparent 55%),
+            radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.2), transparent 60%);
+        mix-blend-mode: screen;
+        opacity: 0.35;
+    }
+
+    .section-inner {
+        position: relative;
+        z-index: 1;
+    }
+
+    .blur-ball {
+        position: absolute;
+        width: 240px;
+        height: 240px;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.6;
+        z-index: 0;
+    }
+
+    .blur-ball--emerald {
+        background: rgba(16, 185, 129, 0.45);
+    }
+
+    .blur-ball--cyan {
+        background: rgba(6, 182, 212, 0.35);
+    }
+
+    .divider-gradient {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(209, 250, 229, 0.4), transparent);
+    }
+}
+
